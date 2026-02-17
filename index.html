@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechFacile.it - Guide e Tutorial Informatici</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red: #cc0000;
+      --red-dark: #990000;
+      --red-light: #e60000;
+      --gray-light: #f5f5f5;
+      --gray-mid: #e0e0e0;
+      --gray-dark: #555;
+      --text: #222;
+      --white: #fff;
+    }
+
+    body {
+      font-family: 'Arial', Helvetica, sans-serif;
+      background: #f0f0f0;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── TOP BAR ─── */
+    .topbar {
+      background: #111;
+      color: #ccc;
+      font-size: 12px;
+      padding: 5px 0;
+    }
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar a { color: #aaa; }
+    .topbar a:hover { color: #fff; }
+
+    /* ─── HEADER ─── */
+    header {
+      background: var(--red);
+      padding: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .logo-name {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -1px;
+      text-transform: lowercase;
+    }
+    .logo-name span { color: #ffcccc; }
+    .logo-tagline {
+      font-size: 11px;
+      color: #ffaaaa;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* SEARCH */
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      flex: 1;
+      max-width: 420px;
+    }
+    .search-box input {
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      font-size: 14px;
+      flex: 1;
+      color: #333;
+    }
+    .search-box button {
+      background: var(--red-dark);
+      border: none;
+      color: white;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .search-box button:hover { background: #770000; }
+
+    /* ─── NAV ─── */
+    nav {
+      background: #1a1a1a;
+      border-bottom: 3px solid var(--red);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .nav-inner a {
+      color: #ddd;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 11px 16px;
+      display: block;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -3px;
+    }
+    .nav-inner a:hover, .nav-inner a.active {
+      color: #fff;
+      border-bottom-color: var(--red);
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* ─── BREADCRUMB ─── */
+    .breadcrumb {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-mid);
+      font-size: 12px;
+      color: #888;
+      padding: 6px 0;
+    }
+    .breadcrumb-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .breadcrumb a { color: var(--red); }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* ─── LAYOUT ─── */
+    .container {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 20px;
+    }
+
+    /* ─── FEATURED / HERO ─── */
+    .featured-article {
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .featured-img {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      font-size: 80px;
+    }
+    .featured-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .featured-badge {
+      background: var(--red);
+      color: white;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .featured-content h2 {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .featured-content h2:hover { color: var(--red); cursor: pointer; }
+    .featured-content p {
+      color: var(--gray-dark);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .btn-leggi {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      padding: 9px 20px;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: bold;
+      width: fit-content;
+    }
+    .btn-leggi:hover { background: var(--red-dark); }
+
+    /* ─── SECTION TITLE ─── */
+    .section-title {
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--red);
+      padding: 7px 14px;
+      border-radius: 3px 3px 0 0;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ─── ARTICLE CARD LIST ─── */
+    .articles-list {
+      background: var(--white);
+      border-radius: 0 0 4px 4px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .article-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--gray-mid);
+      align-items: flex-start;
+      transition: background 0.15s;
+    }
+    .article-item:last-child { border-bottom: none; }
+    .article-item:hover { background: #fafafa; }
+    .article-thumb {
+      width: 90px;
+      height: 68px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+    .article-info { flex: 1; }
+    .article-cat {
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: var(--red);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .article-info h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 5px;
+    }
+    .article-info h3:hover { color: var(--red); cursor: pointer; }
+    .article-info p {
+      font-size: 12.5px;
+      color: #777;
+      line-height: 1.5;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #bbb;
+      margin-top: 6px;
+    }
+
+    /* ─── SIDEBAR ─── */
+    .sidebar { display: flex; flex-direction: column; gap: 18px; }
+
+    .sidebar-block {
+      background: var(--white);
+      border-radius: 4px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .sidebar-block .section-title { border-radius: 4px 4px 0 0; }
+
+    .sidebar-list { padding: 0; }
+    .sidebar-item {
+      display: flex;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--gray-mid);
+      align-items: center;
+    }
+    .sidebar-item:last-child { border-bottom: none; }
+    .sidebar-item:hover { background: #fafafa; cursor: pointer; }
+    .sidebar-num {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gray-mid);
+      width: 26px;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .sidebar-item-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .sidebar-item-title:hover { color: var(--red); }
+
+    /* TAG CLOUD */
+    .tag-cloud {
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      background: var(--gray-light);
+      color: #555;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      border: 1px solid var(--gray-mid);
+    }
+    .tag:hover { background: var(--red); color: white; border-color: var(--red); cursor: pointer; }
+
+    /* NEWSLETTER */
+    .newsletter {
+      padding: 16px;
+      background: linear-gradient(135deg, #cc0000, #990000);
+      color: white;
+      border-radius: 0 0 4px 4px;
+    }
+    .newsletter p { font-size: 12.5px; margin-bottom: 10px; opacity: 0.9; }
+    .newsletter input {
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 3px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .newsletter button {
+      width: 100%;
+      background: #111;
+      color: white;
+      border: none;
+      padding: 9px;
+      border-radius: 3px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .newsletter button:hover { background: #333; }
+
+    /* AUTHOR BOX */
+    .author-box {
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--gray-mid);
+    }
+    .author-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), #ff6666);
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: white;
+    }
+    .author-name { font-weight: 900; font-size: 15px; margin-bottom: 4px; }
+    .author-bio { font-size: 12px; color: #888; line-height: 1.5; }
+    .author-social { margin-top: 10px; display: flex; justify-content: center; gap: 8px; }
+    .social-btn {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+    .social-btn.fb { background: #1877f2; color: white; }
+    .social-btn.tw { background: #1da1f2; color: white; }
+    .social-btn.yt { background: #ff0000; color: white; }
+
+    /* ─── ARTICLE DETAIL ─── */
+    .article-detail {
+      background: var(--white);
+      border-radius: 4px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      padding: 28px;
+      display: none;
+    }
+    .article-detail.active { display: block; }
+    .detail-category {
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: var(--red);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .detail-title {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .detail-meta {
+      font-size: 12px;
+      color: #999;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--gray-mid);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .detail-meta span { display: flex; align-items: center; gap: 4px; }
+    .detail-hero {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      height: 220px;
+      border-radius: 4px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+    .detail-content h3 {
+      font-size: 19px;
+      font-weight: 900;
+      margin: 22px 0 10px;
+      color: var(--text);
+      padding-left: 12px;
+      border-left: 4px solid var(--red);
+    }
+    .detail-content p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #333;
+      margin-bottom: 16px;
+    }
+    .detail-content .tip-box {
+      background: #fff8f8;
+      border: 1px solid #ffcccc;
+      border-left: 4px solid var(--red);
+      border-radius: 3px;
+      padding: 14px 16px;
+      margin: 18px 0;
+      font-size: 14px;
+    }
+    .detail-content .tip-box strong { color: var(--red); }
+    .detail-content ol, .detail-content ul {
+      padding-left: 22px;
+      margin-bottom: 16px;
+    }
+    .detail-content li {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 6px;
+      color: #333;
+    }
+    .code-block {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 14px 16px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      margin: 14px 0;
+      overflow-x: auto;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+    .back-btn:hover { text-decoration: underline; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #111;
+      color: #aaa;
+      margin-top: 30px;
+      padding: 30px 0 0;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 24px;
+    }
+    .footer-brand .logo-name { font-size: 22px; }
+    .footer-brand p { font-size: 13px; color: #777; margin-top: 8px; line-height: 1.6; }
+    footer h4 {
+      color: var(--white);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 7px; }
+    .footer-links a { color: #888; font-size: 13px; }
+    .footer-links a:hover { color: var(--red); }
+    .footer-bottom {
+      border-top: 1px solid #222;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 12px;
+      color: #555;
+    }
+
+    @media (max-width: 768px) {
+      .container { grid-template-columns: 1fr; }
+      .featured-article { grid-template-columns: 1fr; }
+      .featured-img { min-height: 160px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .header-inner { flex-wrap: wrap; }
+      .search-box { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>📅 Martedì 17 Febbraio 2026</span>
+    <span><a href="#">Accedi</a> · <a href="#">Registrati</a> · <a href="#">Newsletter</a></span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="showHome()">
+      <div class="logo-name">tech<span>facile</span>.it</div>
+      <div class="logo-tagline">Guide e Tutorial per tutti</div>
+    </div>
+    <div class="search-box">
+      <input type="text" placeholder="Cerca una guida... es. Come velocizzare il PC" />
+      <button>🔍</button>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="active" onclick="showHome(); return false;">🏠 Home</a>
+    <a href="#" onclick="showCat('Windows'); return false;">💻 Windows</a>
+    <a href="#" onclick="showCat('Android'); return false;">📱 Android</a>
+    <a href="#" onclick="showCat('iPhone'); return false;"> iPhone</a>
+    <a href="#" onclick="showCat('Internet'); return false;">🌐 Internet</a>
+    <a href="#" onclick="showCat('Social'); return false;">📲 Social</a>
+    <a href="#" onclick="showCat('Hardware'); return false;">🖥️ Hardware</a>
+    <a href="#" onclick="showCat('Sicurezza'); return false;">🔒 Sicurezza</a>
+    <a href="#" onclick="showCat('Intelligenza Artificiale'); return false;">🤖 AI</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner" id="breadcrumb">
+    <a href="#">Home</a> › Ultime guide
+  </div>
+</div>
+
+<!-- ─── MAIN CONTENT ─── -->
+<div class="container">
+
+  <!-- LEFT: MAIN -->
+  <main id="main-content">
+
+    <!-- HOME VIEW -->
+    <div id="home-view">
+
+      <!-- FEATURED -->
+      <div class="featured-article" onclick="openArticle(0)">
+        <div class="featured-img">🤖</div>
+        <div class="featured-content">
+          <span class="featured-badge">⭐ Articolo in evidenza</span>
+          <h2>Come usare ChatGPT gratis nel 2026: la guida completa per principianti</h2>
+          <p>Hai sentito parlare di intelligenza artificiale ma non sai da dove cominciare? In questa guida ti spiego passo per passo come accedere e usare ChatGPT gratuitamente, anche da smartphone.</p>
+          <a class="btn-leggi">➜ Leggi la guida</a>
+        </div>
+      </div>
+
+      <!-- ULTIME GUIDE -->
+      <div class="section-title">📰 Ultime Guide</div>
+      <div class="articles-list" id="articles-list">
+        <!-- generated by JS -->
+      </div>
+
+    </div>
+
+    <!-- ARTICLE DETAIL VIEW -->
+    <div id="detail-view" style="display:none;">
+      <div class="article-detail active" id="article-detail-content">
+      </div>
+    </div>
+
+  </main>
+
+  <!-- RIGHT: SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- AUTHOR -->
+    <div class="sidebar-block">
+      <div class="section-title">✍️ L'autore</div>
+      <div class="author-box">
+        <div class="author-avatar">👨‍💻</div>
+        <div class="author-name">Marco Tecnini</div>
+        <div class="author-bio">Appassionato di tecnologia e informatica da oltre 15 anni. Scrivo guide semplici per chi vuole capire il digitale senza impazzire.</div>
+        <div class="author-social">
+          <a class="social-btn fb">Facebook</a>
+          <a class="social-btn tw">Twitter</a>
+          <a class="social-btn yt">YouTube</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOST READ -->
+    <div class="sidebar-block">
+      <div class="section-title">🔥 Più letti</div>
+      <div class="sidebar-list" id="most-read">
+        <!-- generated by JS -->
+      </div>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="sidebar-block">
+      <div class="section-title">📬 Newsletter</div>
+      <div class="newsletter">
+        <p>Ricevi le nuove guide direttamente nella tua email. Gratis, senza spam.</p>
+        <input type="email" placeholder="La tua email..." />
+        <button>Iscriviti gratis →</button>
+      </div>
+    </div>
+
+    <!-- TAG CLOUD -->
+    <div class="sidebar-block">
+      <div class="section-title">🏷️ Argomenti</div>
+      <div class="tag-cloud">
+        <span class="tag">Windows 11</span>
+        <span class="tag">Android</span>
+        <span class="tag">iPhone</span>
+        <span class="tag">WhatsApp</span>
+        <span class="tag">Wi-Fi</span>
+        <span class="tag">Antivirus</span>
+        <span class="tag">ChatGPT</span>
+        <span class="tag">YouTube</span>
+        <span class="tag">Facebook</span>
+        <span class="tag">Excel</span>
+        <span class="tag">Stampante</span>
+        <span class="tag">VPN</span>
+        <span class="tag">Backup</span>
+        <span class="tag">Velocità PC</span>
+        <span class="tag">Phishing</span>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-name">tech<span style="color:#ff9999">facile</span>.it</div>
+      <p>Il sito di riferimento per le guide informatiche in italiano. Spieghiamo la tecnologia in modo semplice e alla portata di tutti dal 2010.</p>
+    </div>
+    <div>
+      <h4>Guide</h4>
+      <ul class="footer-links">
+        <li><a href="#">Windows</a></li>
+        <li><a href="#">Android</a></li>
+        <li><a href="#">iPhone</a></li>
+        <li><a href="#">Internet</a></li>
+        <li><a href="#">Sicurezza</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Informazioni</h4>
+      <ul class="footer-links">
+        <li><a href="#">Chi siamo</a></li>
+        <li><a href="#">Contatti</a></li>
+        <li><a href="#">Collabora</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Seguici</h4>
+      <ul class="footer-links">
+        <li><a href="#">📘 Facebook</a></li>
+        <li><a href="#">🐦 Twitter / X</a></li>
+        <li><a href="#">▶️ YouTube</a></li>
+        <li><a href="#">📸 Instagram</a></li>
+        <li><a href="#">📨 Newsletter</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TechFacile.it — Tutti i diritti riservati · P.IVA 12345678901
+  </div>
+</footer>
+
+<script>
+  const articles = [
+    {
+      icon: "🤖", bg: "linear-gradient(135deg,#1a1a2e,#0f3460)",
+      cat: "Intelligenza Artificiale",
+      title: "Come usare ChatGPT gratis nel 2026: la guida completa per principianti",
+      excerpt: "Hai sentito parlare di intelligenza artificiale ma non sai da dove cominciare? Ti spiego passo per passo come accedere e usare ChatGPT gratuitamente, anche da smartphone.",
+      date: "17 Febbraio 2026", read: "8 min", views: "142.000",
+      content: `
+        <p>L'intelligenza artificiale è entrata prepotentemente nella nostra vita quotidiana, e <strong>ChatGPT</strong> è senza dubbio lo strumento più conosciuto al mondo. Ma come si usa esattamente? E soprattutto: si può usare gratis?</p>
+        <p>In questa guida ti spiego tutto quello che devi sapere, partendo da zero.</p>
+        <h3>Cos'è ChatGPT?</h3>
+        <p>ChatGPT è un assistente artificiale sviluppato da <strong>OpenAI</strong>, un'azienda americana specializzata in intelligenza artificiale. Puoi parlarci come se fosse una persona: risponde a domande, scrive testi, traduce, riassume documenti e molto altro.</p>
+        <div class="tip-box"><strong>💡 Consiglio:</strong> ChatGPT non sa cosa è successo dopo la sua data di addestramento, quindi per notizie recenti usa sempre fonti aggiornate.</div>
+        <h3>Come registrarsi gratis</h3>
+        <ol>
+          <li>Vai su <strong>chat.openai.com</strong> dal browser</li>
+          <li>Clicca su "Inizia gratis" o "Sign up"</li>
+          <li>Inserisci la tua email e crea una password</li>
+          <li>Verifica l'email e accedi</li>
+          <li>Inizia a chattare!</li>
+        </ol>
+        <h3>Come si usa nella pratica?</h3>
+        <p>Una volta dentro, vedrai una casella di testo in basso. Scrivi la tua domanda o richiesta e premi Invio. ChatGPT risponderà in pochi secondi. Puoi chiedergli praticamente qualsiasi cosa:</p>
+        <ul>
+          <li>Scrivere una email di lavoro</li>
+          <li>Spiegare un argomento complesso in modo semplice</li>
+          <li>Tradurre un testo in qualsiasi lingua</li>
+          <li>Aiutarti con Excel o Word</li>
+        </ul>
+        <div class="tip-box"><strong>⚠️ Attenzione:</strong> Non inserire mai dati personali sensibili (numero di carta, password, documenti d'identità) nella chat.</div>
+      `
+    },
+    {
+      icon: "🖨️", bg: "linear-gradient(135deg,#1b2838,#2a475e)",
+      cat: "Hardware",
+      title: "Come connettere una stampante al PC in Wi-Fi (senza cavo)",
+      excerpt: "Vuoi stampare in wireless ma non riesci a configurare la stampante? Ecco la procedura completa per Windows 11 e 10, funziona con HP, Canon, Epson e Brother.",
+      date: "16 Febbraio 2026", read: "6 min", views: "89.000",
+      content: `
+        <p>Collegare una stampante al Wi-Fi è più semplice di quanto pensi. In questa guida vediamo come farlo su <strong>Windows 10 e 11</strong> con le stampanti più diffuse.</p>
+        <h3>Prima di iniziare</h3>
+        <p>Assicurati che la tua stampante supporti il Wi-Fi (cerca il simbolo wireless sul corpo della stampante o nel manuale). Poi tieni a portata di mano il nome della rete Wi-Fi e la password.</p>
+        <h3>Configurare la stampante alla rete Wi-Fi</h3>
+        <ol>
+          <li>Accendi la stampante e vai nel menu impostazioni (di solito tramite lo schermo o i pulsanti)</li>
+          <li>Cerca <strong>"Impostazioni di rete"</strong> o <strong>"Wi-Fi Setup"</strong></li>
+          <li>Seleziona la tua rete Wi-Fi dall'elenco</li>
+          <li>Inserisci la password della rete</li>
+          <li>Attendi la connessione (la luce Wi-Fi dovrebbe diventare fissa)</li>
+        </ol>
+        <div class="tip-box"><strong>💡 Metodo alternativo:</strong> Molte stampanti HP ed Epson supportano il <strong>WPS</strong>. Premi il pulsante WPS sul router e poi quello della stampante: si connettono automaticamente!</div>
+        <h3>Aggiungere la stampante su Windows</h3>
+        <p>Apri <strong>Impostazioni → Bluetooth e dispositivi → Stampanti e scanner → Aggiungi dispositivo</strong>. Windows cercherà automaticamente la stampante in rete e la installerà.</p>
+        <div class="code-block">Impostazioni → Bluetooth e dispositivi → Stampanti e scanner → Aggiungi dispositivo</div>
+      `
+    },
+    {
+      icon: "🔒", bg: "linear-gradient(135deg,#1a0030,#3d0060)",
+      cat: "Sicurezza",
+      title: "Come riconoscere un'email truffa (phishing): 10 segnali da non ignorare",
+      excerpt: "Le email di phishing sono sempre più sofisticate. Ecco come riconoscerle in 30 secondi e non cadere nella trappola dei truffatori online.",
+      date: "15 Febbraio 2026", read: "5 min", views: "203.000",
+      content: `
+        <p>Il <strong>phishing</strong> è uno dei metodi più diffusi usati dai truffatori per rubare password e dati bancari. Ogni giorno milioni di email fraudolente circolano nelle caselle di tutto il mondo. Imparare a riconoscerle ti protegge.</p>
+        <h3>I 10 segnali di un'email truffa</h3>
+        <ol>
+          <li><strong>Mittente sospetto:</strong> l'email arriva da un indirizzo strano (es. sicurezza@bancaintesa.truffa.ru)</li>
+          <li><strong>Urgenza esagerata:</strong> "Il tuo account verrà chiuso entro 24 ore!"</li>
+          <li><strong>Errori grammaticali</strong> nel testo (spesso sono traduzioni automatiche)</li>
+          <li><strong>Link sospetti:</strong> passa il mouse sopra senza cliccare e guarda l'URL reale</li>
+          <li><strong>Richiesta di password o dati bancari</strong> (nessuna banca vera lo fa via email)</li>
+          <li>Allegati inaspettati (.exe, .zip, .docm)</li>
+          <li>Loghi sfocati o di bassa qualità</li>
+          <li>Il tuo nome non compare nell'intestazione</li>
+          <li>Offerte troppo belle per essere vere</li>
+          <li>L'email ti chiede di "confermare" le credenziali</li>
+        </ol>
+        <div class="tip-box"><strong>⚠️ Regola d'oro:</strong> Se hai dubbi, non cliccare nessun link. Vai direttamente al sito ufficiale digitando l'indirizzo nel browser.</div>
+      `
+    },
+    {
+      icon: "⚡", bg: "linear-gradient(135deg,#0d2137,#1a3a5c)",
+      cat: "Windows",
+      title: "Come velocizzare Windows 11 al massimo: 15 trucchi che funzionano davvero",
+      excerpt: "Il PC è lento come una lumaca? Con questi 15 trucchi gratuiti puoi far volare Windows 11 anche su computer vecchi, senza formattare e senza spendere un euro.",
+      date: "14 Febbraio 2026", read: "10 min", views: "318.000",
+      content: `
+        <p>Un PC lento è una delle frustrazioni più comuni. Prima di comprarne uno nuovo, prova questi trucchi: nella maggior parte dei casi il problema si risolve in pochi minuti.</p>
+        <h3>1. Disabilita i programmi all'avvio</h3>
+        <p>Molti programmi si avviano automaticamente con Windows, rallentandolo. Per disabilitarli:</p>
+        <div class="code-block">CTRL + SHIFT + ESC → scheda "Avvio" → disabilita i programmi non necessari</div>
+        <h3>2. Attiva la modalità risparmio energia "Prestazioni elevate"</h3>
+        <p>Vai in <strong>Impostazioni → Sistema → Alimentazione → Piano di alimentazione</strong> e seleziona "Prestazioni elevate". Il PC userà più risorse per girare più veloce.</p>
+        <h3>3. Libera spazio sul disco</h3>
+        <p>Windows ha bisogno di spazio libero per funzionare. Usa il <strong>Pulizia disco</strong>: cerca "Pulizia disco" nella barra di ricerca, seleziona il disco C: e cancella i file temporanei.</p>
+        <div class="tip-box"><strong>💡 Consiglio:</strong> Mantieni sempre almeno il 15% di spazio libero sul disco di sistema per le migliori prestazioni.</div>
+        <h3>4. Aggiorna i driver della scheda grafica</h3>
+        <p>Driver obsoleti possono causare rallentamenti significativi. Scarica l'aggiornamento direttamente dal sito del produttore (NVIDIA, AMD o Intel).</p>
+      `
+    },
+    {
+      icon: "📱", bg: "linear-gradient(135deg,#003366,#0066cc)",
+      cat: "Android",
+      title: "Come trasferire foto dall'Android al PC senza cavi: 3 metodi gratuiti",
+      excerpt: "Vuoi spostare le foto dallo smartphone al computer senza usare cavi o perdere qualità? Ecco i 3 metodi più semplici e gratuiti che puoi usare subito.",
+      date: "13 Febbraio 2026", read: "4 min", views: "76.000",
+      content: `
+        <p>Trasferire foto dallo smartphone al PC è un'operazione che facciamo spesso. Ecco tre metodi gratuiti ordinati dal più semplice al più completo.</p>
+        <h3>Metodo 1: Google Foto (il più semplice)</h3>
+        <p>Se hai l'app Google Foto sul telefono, le foto vengono sincronizzate automaticamente. Poi da PC vai su <strong>photos.google.com</strong>, seleziona le foto e scaricale.</p>
+        <h3>Metodo 2: WhatsApp Web</h3>
+        <p>Manda le foto a te stesso su WhatsApp, poi aprile da <strong>web.whatsapp.com</strong> sul PC e scaricale. Attenzione: WhatsApp comprime leggermente le immagini.</p>
+        <h3>Metodo 3: Nearby Share (senza internet)</h3>
+        <p>Su Android apri la foto → condividi → Nearby Share. Sul PC installa l'app <strong>Nearby Share for Windows</strong> da Google. I dispositivi si trovano via Bluetooth e il trasferimento avviene in Wi-Fi locale, velocissimo e senza perdita di qualità.</p>
+        <div class="tip-box"><strong>💡 Consiglio:</strong> Per mantenere la qualità originale usa sempre Google Foto con il piano storage o il cavo USB. WhatsApp comprime le immagini fino al 50%.</div>
+      `
+    }
+  ];
+
+  function renderArticles() {
+    const list = document.getElementById('articles-list');
+    list.innerHTML = articles.slice(1).map((a, i) => `
+      <div class="article-item" onclick="openArticle(${i+1})">
+        <div class="article-thumb" style="background:${a.bg}">${a.icon}</div>
+        <div class="article-info">
+          <div class="article-cat">${a.cat}</div>
+          <h3>${a.title}</h3>
+          <p>${a.excerpt}</p>
+          <div class="article-meta">🕒 ${a.read} di lettura · 📅 ${a.date} · 👁️ ${a.views} visualizzazioni</div>
+        </div>
+      </div>
+    `).join('');
+
+    const mostRead = document.getElementById('most-read');
+    mostRead.innerHTML = articles.map((a, i) => `
+      <div class="sidebar-item" onclick="openArticle(${i})">
+        <div class="sidebar-num">${i+1}</div>
+        <div class="sidebar-item-title">${a.title}</div>
+      </div>
+    `).join('');
+  }
+
+  function openArticle(index) {
+    const a = articles[index];
+    document.getElementById('home-view').style.display = 'none';
+    document.getElementById('detail-view').style.display = 'block';
+    document.getElementById('breadcrumb').innerHTML = `<a href="#" onclick="showHome();return false;">Home</a> › <a href="#">${a.cat}</a> › ${a.title.substring(0,40)}...`;
+    document.getElementById('article-detail-content').innerHTML = `
+      <div class="back-btn" onclick="showHome()">← Torna alle guide</div>
+      <div class="detail-category">${a.cat}</div>
+      <div class="detail-title">${a.title}</div>
+      <div class="detail-meta">
+        <span>✍️ Marco Tecnini</span>
+        <span>📅 ${a.date}</span>
+        <span>🕒 ${a.read} di lettura</span>
+        <span>👁️ ${a.views} visualizzazioni</span>
+      </div>
+      <div class="detail-hero">${a.icon}</div>
+      <div class="detail-content">${a.content}</div>
+    `;
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function showHome() {
+    document.getElementById('home-view').style.display = 'block';
+    document.getElementById('detail-view').style.display = 'none';
+    document.getElementById('breadcrumb').innerHTML = `<a href="#">Home</a> › Ultime guide`;
+    // reset nav active
+    document.querySelectorAll('.nav-inner a').forEach(l => l.classList.remove('active'));
+    document.querySelectorAll('.nav-inner a')[0].classList.add('active');
+  }
+
+  function showCat(cat) {
+    // filter articles by category
+    document.getElementById('home-view').style.display = 'block';
+    document.getElementById('detail-view').style.display = 'none';
+    document.getElementById('breadcrumb').innerHTML = `<a href="#" onclick="showHome();return false;">Home</a> › ${cat}`;
+    const filtered = articles.filter(a => a.cat === cat);
+    const list = document.getElementById('articles-list');
+    if (filtered.length === 0) {
+      list.innerHTML = `<div style="padding:20px;color:#888;text-align:center">Nessuna guida trovata per questa categoria.<br><br><button onclick="showHome()" style="background:var(--red);color:white;border:none;padding:8px 18px;border-radius:3px;cursor:pointer;">Torna alla home</button></div>`;
+    } else {
+      list.innerHTML = filtered.map((a, i) => {
+        const origIdx = articles.indexOf(a);
+        return `<div class="article-item" onclick="openArticle(${origIdx})">
+          <div class="article-thumb" style="background:${a.bg}">${a.icon}</div>
+          <div class="article-info">
+            <div class="article-cat">${a.cat}</div>
+            <h3>${a.title}</h3>
+            <p>${a.excerpt}</p>
+            <div class="article-meta">🕒 ${a.read} di lettura · 📅 ${a.date}</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    // update featured with first filtered or keep
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  renderArticles();
+</script>
+</body>
+</html>
